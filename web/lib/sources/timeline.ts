@@ -42,6 +42,7 @@ function buildWorldBankTimeline(
   entry: CatalogEntry,
   topN: number,
 ): Timeline {
+  const scale = Number(entry.params.scale) || 1;
   // Collect value[iso3][year] and the display label per country.
   const byCountry = new Map<string, { label: string; years: Map<number, number> }>();
   const years = new Set<number>();
@@ -57,7 +58,7 @@ function buildWorldBankTimeline(
       rec = { label: row.country.value, years: new Map() };
       byCountry.set(iso3, rec);
     }
-    rec.years.set(year, row.value);
+    rec.years.set(year, row.value / scale);
   }
 
   const sortedYears = [...years].sort((a, b) => a - b);

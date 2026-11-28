@@ -607,6 +607,31 @@ export const CATALOG: CatalogEntry[] = [
     unit: "people",
     additive: true,
   },
+  {
+    id: "race-co2",
+    title: "Biggest CO₂ emitters over time 🏁",
+    metric: "Annual CO₂ emissions",
+    blurb: "China overtakes the US — the emissions race since 1990.",
+    topic: "Environment",
+    source: "worldbank",
+    // Raw indicator is in kilotonnes; scale to gigatonnes for a readable axis.
+    params: { indicator: "EN.ATM.CO2E.KT", raceTopN: "12", scale: "1000000" },
+    defaultChart: "race",
+    unit: "Gt CO₂",
+    additive: true,
+  },
+  {
+    id: "race-military",
+    title: "Biggest military budgets over time 🏁",
+    metric: "Military expenditure (current US$)",
+    blurb: "China's defence spending climbs the ranks since 1990.",
+    topic: "Society",
+    source: "worldbank",
+    params: { indicator: "MS.MIL.XPND.CD", raceTopN: "12" },
+    defaultChart: "race",
+    unit: "US$",
+    additive: true,
+  },
 ];
 
 export function getCatalogEntry(id: string): CatalogEntry | undefined {

@@ -5,6 +5,7 @@ import type { Timeline } from "./types";
 // to annual frames. The UI flags fixture-backed charts as samples.
 
 const T = 1e12; // trillions (USD)
+const B = 1e9; // billions (USD)
 const Mp = 1e6; // millions (people)
 const YEARS = [1990, 1995, 2000, 2005, 2010, 2015, 2020, 2024];
 
@@ -86,6 +87,78 @@ const TIMELINES: Record<string, Timeline> = {
       [123, 125, 126, 127, 128, 127, 125, 124].map((v) => v * Mp),
       [84, 92, 99, 107, 114, 121, 126, 130].map((v) => v * Mp),
       [48, 57, 66, 76, 87, 100, 115, 129].map((v) => v * Mp),
+    ]),
+  },
+
+  "race-co2": {
+    title: "Annual CO₂ emissions",
+    unit: "Gt CO₂",
+    source: "World Bank Open Data",
+    additive: true,
+    entities: [
+      { label: "China", id: "CHN" },
+      { label: "United States", id: "USA" },
+      { label: "India", id: "IND" },
+      { label: "Russia", id: "RUS" },
+      { label: "Japan", id: "JPN" },
+      { label: "Germany", id: "DEU" },
+      { label: "Iran", id: "IRN" },
+      { label: "South Korea", id: "KOR" },
+      { label: "Saudi Arabia", id: "SAU" },
+      { label: "Canada", id: "CAN" },
+      { label: "Indonesia", id: "IDN" },
+      { label: "United Kingdom", id: "GBR" },
+    ],
+    frames: frames([
+      // 1990 1995 2000 2005 2010 2015 2020 2024  (Gt CO₂)
+      [2.42, 3.32, 3.63, 6.13, 8.78, 9.8, 10.9, 11.9],
+      [5.1, 5.43, 5.87, 5.99, 5.57, 5.17, 4.71, 4.9],
+      [0.68, 0.9, 1.05, 1.28, 1.8, 2.27, 2.44, 3.1],
+      [2.5, 1.7, 1.55, 1.62, 1.65, 1.65, 1.62, 1.8],
+      [1.1, 1.21, 1.26, 1.29, 1.21, 1.26, 1.08, 1.1],
+      [1.02, 0.9, 0.86, 0.84, 0.8, 0.78, 0.64, 0.67],
+      [0.22, 0.31, 0.4, 0.52, 0.62, 0.68, 0.75, 0.78],
+      [0.25, 0.4, 0.46, 0.5, 0.58, 0.61, 0.6, 0.6],
+      [0.17, 0.24, 0.29, 0.36, 0.49, 0.58, 0.6, 0.63],
+      [0.45, 0.48, 0.54, 0.56, 0.54, 0.56, 0.53, 0.58],
+      [0.15, 0.22, 0.27, 0.34, 0.45, 0.5, 0.6, 0.73],
+      [0.59, 0.56, 0.55, 0.55, 0.49, 0.4, 0.33, 0.32],
+    ]),
+  },
+
+  "race-military": {
+    title: "Military expenditure (current US$)",
+    unit: "US$",
+    source: "World Bank Open Data",
+    additive: true,
+    entities: [
+      { label: "United States", id: "USA" },
+      { label: "China", id: "CHN" },
+      { label: "Russia", id: "RUS" },
+      { label: "United Kingdom", id: "GBR" },
+      { label: "France", id: "FRA" },
+      { label: "Germany", id: "DEU" },
+      { label: "Japan", id: "JPN" },
+      { label: "Saudi Arabia", id: "SAU" },
+      { label: "India", id: "IND" },
+      { label: "Italy", id: "ITA" },
+      { label: "South Korea", id: "KOR" },
+      { label: "Brazil", id: "BRA" },
+    ],
+    frames: frames([
+      // 1990 1995 2000 2005 2010 2015 2020 2024  (US$ billions)
+      [306, 278, 320, 503, 738, 633, 778, 916].map((v) => v * B),
+      [10, 13, 22, 45, 115, 205, 258, 296].map((v) => v * B),
+      [90, 19, 19, 34, 59, 66, 62, 109].map((v) => v * B),
+      [40, 34, 37, 48, 60, 56, 62, 75].map((v) => v * B),
+      [42, 48, 34, 53, 61, 51, 53, 61].map((v) => v * B),
+      [42, 41, 28, 38, 46, 40, 52, 67].map((v) => v * B),
+      [28, 50, 46, 44, 54, 41, 49, 50].map((v) => v * B),
+      [23, 17, 20, 25, 45, 87, 64, 76].map((v) => v * B),
+      [10, 8, 14, 23, 46, 51, 73, 84].map((v) => v * B),
+      [23, 19, 29, 34, 36, 24, 29, 36].map((v) => v * B),
+      [11, 14, 13, 21, 28, 37, 46, 48].map((v) => v * B),
+      [10, 13, 12, 16, 34, 25, 20, 23].map((v) => v * B),
     ]),
   },
 };
